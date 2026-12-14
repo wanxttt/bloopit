@@ -1,26 +1,88 @@
+
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #F7F3EA;
+  --surface: #FFFCF7;
+
+  --foreground: #33312F;
+  --muted: #716D66;
+
+  --border: #E5DED3;
+
+  --lavender: #E8DDF5;
+  --sage: #DCEBDD;
+  --peach: #F3D8C8;
+  --blue: #D9E8F5;
+
+  --primary: #6D5A8D;
+  --primary-hover: #5B4979;
+
+  --radius-card: 24px;
+  --radius-button: 999px;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+
+  --font-sans: Arial, Helvetica, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter), sans-serif;
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: var(--lavender);
+  color: var(--foreground);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+h1,
+h2,
+h3,
+h4,
+.brand-heading {
+  font-family: var(--font-manrope), sans-serif;
+}
+.handwritten {
+  font-family: var(--font-caveat), cursive;
+  font-weight: 500;
+  letter-spacing: 0;
 }
